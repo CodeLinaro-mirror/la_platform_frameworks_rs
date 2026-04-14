@@ -25,8 +25,17 @@ cc_binary {
     name: "rstest-compute-shared",
     defaults: ["frameworks_rs_tests_cpp-api-defaults"],
     srcs: [
-        "mono.rscript",
         "compute.cpp",
     ],
+    multilib: {
+        lib64: {
+            srcs: ["generated_renderscript/64/*.cpp"],
+            local_include_dirs: ["generated_renderscript/64"],
+        },
+        lib32: {
+            srcs: ["generated_renderscript/32/*.cpp"],
+            local_include_dirs: ["generated_renderscript/32"],
+        },
+    },
     shared_libs: ["libRScpp"],
 }
