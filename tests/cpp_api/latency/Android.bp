@@ -27,8 +27,17 @@ cc_binary {
     sdk_version: "21",
     stl: "c++_static",
     srcs: [
-        "latency.rscript",
         "latency.cpp",
     ],
+    multilib: {
+        lib64: {
+            srcs: ["generated_renderscript/64/*.cpp"],
+            local_include_dirs: ["generated_renderscript/64"],
+        },
+        lib32: {
+            srcs: ["generated_renderscript/32/*.cpp"],
+            local_include_dirs: ["generated_renderscript/32"],
+        },
+    },
     static_libs: ["libRScpp_static"],
 }
